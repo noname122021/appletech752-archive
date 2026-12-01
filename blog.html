@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Blog</title>
+<meta name="description" content="Learn More About Setup and Activation Lock">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+<link rel="manifest" href="site.webmanifest">
+
+<style>
+
+/* Mobile Optimization */
+@media screen and (max-width: 1020px) {
+    
+    #container, #header, #content, #footer, {
+        float: none;
+        width: auto;
+    }
+    
+    ul.topnav li {
+    width: 100%;
+    padding: 0%;
+    }
+    
+    ul.topnav li {
+    display: table;
+    }
+    
+}
+
+div#footer {
+    padding: 1px;
+    color: white;
+    background-color: black;
+    clear: left;
+    text-align: center;
+}
+
+img {
+    max-width: 100%;
+    min-width: 300px;
+    height: auto;
+}
+
+.center {
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+    width: 100%;
+}
+
+body {
+    background-color: #11DB9B;
+}
+
+p {
+   font-family: Calibri;
+   font-size: 17px;
+   line-height: 30px;
+   padding-left: 50px;
+   padding-right: 50px;
+}
+
+h2 {
+   font-family: Copperplate;
+   font-size: 25px;
+   padding-left: 50px;
+   padding-right: 50px;
+}
+
+h3 {
+   font-family: Verdana;
+   font-size: 30px;
+   text-align: center;
+}
+
+h4 {
+   font-family: Optima;
+   font-size: 16px;
+   text-align: center;
+   padding-bottom: 30px;
+}
+
+ul.methods {
+   font-family: Courier;
+   font-size: 17px;
+   padding-left: 70px;
+   padding-right: 50px;
+   padding-top: 10px;
+   line-height: 25px;
+}
+   
+
+/* Status Bar */
+ul.topnav {
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background-color: #0042FF;
+    text-align: center;
+}
+
+ul.topnav li {
+    display: inline-block;
+}
+
+ul.topnav li a {
+    display: inline-block;
+    color: White;
+    text-align: center;
+    padding: 14px 16px;
+    text-decoration: none;
+    transition: 0.3s;
+    font-size: 17px;
+}
+
+ul.topnav li a:hover {background-color: #FF4D05;}
+ul.topnav li.icon {display: none;}
+
+</style>
+</head>
+<body>
+<div style="background:#1a1a1a;color:#f0f0f0;text-align:center;padding:8px 12px;font-family:Verdana,sans-serif;font-size:13px;border-bottom:2px solid #444;">
+  <strong>Archived Mirror:</strong> This is a preserved copy of <strong>appletech752.com</strong>. All rights and credit belong to the original creators.
+</div>
+
+<header><a href="https://www.youtube.com/channel/UC6a6XlCSXVetOSKjcpyA8CQ"><img src = "channelArt.png" class="center"></a></header>
+
+  <ul class="topnav" id="myTopnav">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="blog.html">Blog</a></li>
+    <li><a href="icloudbypass.html">iCloud Bypass</a></li>
+    <li><a href="downloads.html">Downloads</a></li>
+    <li><a href="terminal.html">Terminal</a></li>
+    <li><a href="troubleshooting.html">FAQ</a></li>
+    <li><a href="bugreports.html">Contact</a></li>
+  </ul>
+
+  <br>
+  <h3>A Complete Guide to Setup.app and Activation Lock</h3>
+  <h4>Written and Edited by Apple Tech 752, Security Researcher and Bypass Expert</h4>
+  <h2>What is an iCloud Bypass?</h2>
+  <p>A <strong>bypass</strong> is <strong>the process of removing or mitigating the effects of activation on iOS devices.</strong> Depending on the device model and iOS version, an iCloud Bypass can be accomplished either <strong>directly</strong> by deleting the <strong>Setup.app</strong> directory from the root filesystem, or <strong>indirectly</strong> by either modifying existing activation executables or injecting spoofed <strong>Activation Records</strong>. All modern-day bypass methods are possible because of the extremely powerful and unpatchable <strong>checkm8 bootrom exploit</strong> that allows us to modify the root filesystem of iOS devices through <strong>SSH</strong>. The most well known platforms that make use of this exploit include <strong>checkra1n</strong>, <strong>ipwndfu</strong>, and <strong>checkm8-a5 (arduino).</strong></p>
+  <p>The goal of <strong>direct methods</strong> is to <strong>create a situation where the device has no Setup</strong> and therefore has no choice but to load the <strong>SpringBoard</strong>, the next highest process after the <strong>Setup Assistant (Setup.app)</strong>. The goal of <strong>indirect methods</strong> is slightly different- rather than removing <strong>Setup.app</strong> by deletion, they <strong>trick the device into thinking that it has valid activation records.</strong> Therefore, even though <strong>Setup.app</strong> still exists, the device believes that it was activated normally, so it no longer views <strong>Activation Lock</strong> as a necessary step in the <strong>Setup Assistant</strong>. Most indirect methods allow you to complete the setup assistant normally after passing the activation screen, since it is nearly impossible to differentiate spoofed activation records from legitimately generated activation records (more on this later).</p>
+ 
+  <h2>What causes Activation Lock?</h2>
+  <p>In simplest terms, <strong>Activation Lock</strong> occurs when an iOS device <strong>does not have valid Activation Records</strong> and <strong>Find My iPhone (FMI) is turned on.</strong> There are multiple ways to cause <strong>Activation Lock</strong>. The first and most common is by <strong>restoring or erasing an iOS device that has Find My iPhone turned on</strong> (typically with iTunes or 3uTools). <strong>Activation Records</strong> are <strong>Setup.app</strong> repellents, they are what prevent the Setup screen from appearing (so long as they exist), and when you restore an iOS device without retaining user data, everything is erased, <strong>including Activation Records.</strong> Without <strong>Activation Records</strong>, iOS will by default load the <strong>Setup Assistant (Setup.app).</strong></p>
+  <p><strong>Activation Records</strong> are required to <strong>a) pass the setup screen legitimately</strong> and b) <strong>be able to use the most important parts of your iOS device</strong> (cellular data, calls, notifications, FaceTime, iMessage, Siri, iCloud, etc). As it turns out, <strong>the ONLY way to get activation records is from Apple</strong> (yes thats right, Apple controls your ability to use YOUR device). After a restore, all iOS devices attempt to make themselves useable by connecting to <strong>Albert</strong>, (the name of Apples activation server- the ultimate dictator of every iPhone, iPad, and iPod Touch on the planet). <strong>Albert</strong> then gets to decide whether he wants you to be able to use your device or not. His decision is based entirely on a single fact- <strong>whether or not Find My iPhone is turned on.</strong> Using the Unique Identifiers of your device, he makes his choice. <strong>If FMI is on</strong>, he says YOU SHALL NOT PASS and throws an HTML page we all know as Activation Lock. <strong>If FMI is off</strong>, he says We can be friends, have a nice day, and hands your a cryptic golden ticket that a) <strong>tells Setup.app to finish up and get lost</strong> and b) <strong>tells all the essential functions of your device (including the Phone itself) they can start working.</strong></p>
+  <p>Which brings me to the second most common cause of <strong>Activation Lock</strong>: remote activation of <strong>Lost Mode</strong> or <strong>Remote Erase.</strong> When anyone uses their <strong>Apple ID</strong> to log into an iOS device, which the <strong>Setup Assistant (Setup.app)</strong> tells you to do, <strong>Apple will make sure that Find My iPhone is enabled on that device by default.</strong> This allows the owner of that Apple ID to log into <strong>iCloud.com</strong> (or the <strong>Find My</strong> app on another iOS device) anytime they want and <strong>remotely make the device that has FMI turned on obsolete</strong> by telling it to either enter <strong>Lost Mode</strong> or <strong>erase all its data</strong> (the difference between lost mode and remote erase is that lost mode keeps your data while remote erase obviously does not. Lost mode also allows you to set a custom message). However, the main purpose of both methods is simple and straightforward; <strong>to get rid of the devices activation records and make the device obsolete</strong>, so it must see <strong>Albert</strong> again. When either method is executed, because there are no <strong>Activation Records</strong> AND <strong>Find My iPhone</strong> is turned on, it is the perfect situation for <strong>Activation Lock</strong>. Albert will say YOU SHALL NOT PASS and throw you an <strong>Activation Lock</strong> page. Of course, anyone can force Albert to change his mind <strong>by entering the correct Apple ID and password</strong>, but this situation rarely occurs for many reasons, which I explain in the next section.</p>
+  <p>The third, most rare, and most strange cause of Activation Lock is <strong>nothing</strong>. Thats right, <strong>Activation Lock can occur completely randomly for no specific reason.</strong> If you have owned an iOS device for long enough, you probably had the experience of waking up one morning and finding your device on the <strong>Setup Assistant</strong>. Or you were browsing in Safari and all of the sudden you saw the apple logo and the <strong>Hello screen</strong>. You then slid to unlock or pressed home to open and immediately found the <strong>Activation Lock</strong> screen. If you had entered your Apple ID and Password, the page might freeze for 10 seconds or so and then immediately crash to the <strong>Home Screen</strong>, with no Data and Privacy, no Touch ID setup, no Welcome to iPhone get started, nothing. However, <strong>if you did not remember your Apple ID</strong> (lets say you set it up when you bought the device and its been 5 years and you never used it since, I dont blame you) <strong>then you are locked out, for absolutely no reason at all.</strong> This happened to someone I knew very well- they lived overseas in a small country and it took me nearly 5 months to ship them an iPhone. They were so excited to have the device and set it up with their own Apple ID, but a few days later it randomly crashed and showed <strong>Activation Lock.</strong> Unfortunately they did not know their password, and they did not have a computer to use for bypassing, so in one split second everything they knew and loved about their iPhone was gone forever. I use an iPhone 6s and this strange phenomena has happened multiple times on my personal device, even in a <strong>jailbroken</strong> state. However, <strong>the strange thing about this type of Activation Lock is that it can actually save your activation records.</strong> So if you do manage to delete <strong>Setup.app, sometimes you can still continue to use your device like normal</strong>, which is the weirdest part. For example, some people have deleted <strong>Setup.app</strong> on an iPhone 4s using my arduino method and they got calls and data (who knew!). Their device was most likely once affected by this rare occurrence of <strong>Activation Lock</strong>, and was never <strong>Restored, Remote Erased</strong>, or put into <strong>Lost Mode</strong>.</p>
+  
+  <h2>Why Bypass Activation Lock?</h2>
+  <p>You might think that people who bypass activation lock are iPhone thieves or criminals, but this is rarely true. Think back to <strong>Find My iPhone</strong>. As I mentioned in the last section, <strong>Apple makes sure that all new iPhone users have Find My iPhone enabled by default.</strong> However, I can assure you that <strong>many people would rather have it turned off</strong> if they were reading this post. Human memory is far from perfect, and oftentimes passwords can be tricky to remember, especially among older generations. I have met many people over the years who have come to me with <strong>Activation Lock</strong> who had absolutely no idea what it was, why it existed, or how <strong>Find My iPhone</strong> was turned on in the first place. An Apple store employee probably helped them create an <strong>Apple ID</strong> when they purchased their device, and they simply never used it since. How would you expect someone in this situation to remember their Apple ID, let alone know their password?</p>
+  <p>There is also <strong>Lost Mode</strong>. People who use <strong>Lost Mode</strong> most likely lost or misplaced their iPhone, iPad, or iPod Touch, and for obvious reasons they do not want anyone else using their phone. Makes sense, I wouldnt either. But consider this. <strong>If you lost an iOS device, you are not going to simply live without a phone or a tablet.</strong> In our highly technological modern world, digital technology has evolved into a necessity for work, communication, recreation, and much more. So that person who lost their phone on the beach one summer is not going to wait until its found to move on with their life, they will most likely take a trip to the local Apple store or cell service provider and buy a new device to use as their daily driver. Maybe a year passes, or even 5 years, and by then they have several new phones and totally forgot about the device they lost ages ago. Then one day someone creative enters the scene, discovers the lost treasure, and finds that it miraculously accepts charge and comes back to life. They notice there is a message from the old owner on the screen with a phone number, so they call that number, but of course the owner has no idea who they are and immediately hangs up the phone (I have found multiple phones in lost mode with valid phone numbers, and this is usually what happens). So, there you have it. <strong>A perfectly good iPhone that the <i>original</i> owner does not want or need, and the new discoverer is stuck with Activation Lock.</strong> Who wouldnt want to bypass in this situation?</p>
+  <p>Thats all assuming <strong>Lost Mode</strong> actually does its job and displays the owners message. <strong>If the device is a WiFi only iPad or iPod Touch, then Lost Mode is completely useless, because unless the device moves into close proximity of a known WiFi network, it will never show the owners message.</strong> So, whoever might find a Wifi-only device will simply see a <strong>Passcode</strong> or <i>iPad/iPod is <strong>Disabled</i></strong>. You would hope they would go on YouTube and search up passcode bypass until they found Sliver, but unfortunately the first videos that popup for <i>how to remove iPad passcode</i> are tutorials for how to erase a device with 3utools. Thats just great. Now they have successfully deleted all the <strong>Activation Records</strong> and its time for a talk with good old <strong>Albert</strong>, who of course will not let them pass. Eventually they do come across Apple Tech 752 and see the video they wish they watched originally, and are probably slapping themselves for it, but the good news is that its still possible to bypass the <strong>Hello screen (Setup.app)</strong>. And I genuinely dont see who wouldnt want to in this situation, nor why it would be a bad thing to do!</p>
+  <p>And of course the biggest reason of all why so many people bypass is because of <strong>unfortunate or uninformed sales</strong>! Thieves who steal iOS devices want to get rid of them quick, and make some fast cash. The most common way this is done is through <strong>Craigslist</strong> or <strong>eBay</strong>. <strong>Thieves will do a quick restore to get the device on the setup screen, then sell it to some uninformed buyer who doesnt know any better and thinks its a brand new device.</strong> The victim of the scam sets it up, and of course they are stuck with <strong>Activation Lock, but its not their fault at all</strong>, its the thiefs fault, and unfortunately iDevice thieves are rarely caught. Apple could have been really smart about this and chosen to display the <strong>FULL email address of the owners account</strong> to whom the device is linked, but instead they only show the <strong>first letter</strong>! What good does that do? If the victim of the scam had a way to reach out to the victim of the robbery, then they could settle and make the device useable again, but Apple would rather sacrifice the usability of iOS devices than display full emails on the setup screen. Not a good choice. Luckily for the victim, since there is no way to reach out to the original owner, they get to have some fun with bypassing. And when it comes down to it, in this situation <strong>its not the fault of the user for trying to make a device useable that they paid for, its the fault of Apple for making it nearly impossible for victims of scams to return their devices to the original owners.</strong> No matter what, the device will be obsolete unless the user chooses to bring it back to life with a bypass. My philosophy is to always <strong>to bring iOS devices back to life whenever possible</strong> so that <strong>someone</strong>, rather than <strong>no one</strong>, will benefit!</p>
+  
+  <h2>How does an iCloud Bypass work?</h2>
+  
+  <ul class="methods" id="myMethods">
+        <li>iOS 13 <i>mobileactivationd</i> Bypass</li>
+              <ul class="methods" id="myMethods">
+                      <li>Type: Indirect Setup.app mitigation</li>
+                      <li>Tools: Sliver Mac</li>
+                      <li>Target Devices: iPhone 6s - iPhone X, pre-A11 iPads, iPod Touch 7</li>
+                      <li>Target Versions: iOS 13.3 - 13.7</li>
+                      <li style = "font-family: Calibri; padding-top: 10px; line-height: 30px;">How it Works: The mobileactivationd binary is renamed and replaced with a disassembled/patched copy, for which all instances of <i>unactivated</i> are changed to <i>activated</i>. This tricks the iOS device into thinking it has valid activation records for the purpose of skipping the setup assistant, but in reality none have been applied, so all device features that require activation records to function properly are not useable. All apps that do not require activation records are completely useable, including Safari, Music, Camera, Photos, and much more. However, since the patched binary cannot be codesigned with an Apple signature, this bypass is not persistent after a reboot.</li>
+              </ul>
+  </ul>
+  
+  <ul class="methods" id="myMethods">
+        <li>iOS 12 <i>mobileactivationd</i> Bypass</li>
+              <ul class="methods" id="myMethods">
+                      <li>Type: Indirect Setup.app mitigation</li>
+                      <li>Tools: Sliver Mac</li>
+                      <li>Target Devices: iPhone 5s, iPhone 6, iPhone 6 Plus, iPad Mini 2, 3, iPad Air 1, iPod Touch 6</li>
+                      <li>Target Versions: iOS 12.4.5 - 12.5.1</li>
+                      <li style = "font-family: Calibri; padding-top: 10px; line-height: 30px;">How it Works: The mobileactivationd binary is renamed and replaced with a disassembled/patched copy, for which all instances of <i>unactivated</i> are changed to <i>activated</i>. For iOS 12, additional steps are taken to ensure the device accepts the unsigned binary, including uicache. This tricks the iOS device into thinking it has valid activation records for the purpose of skipping the setup assistant, but in reality none have been applied, so all device features that require activation records to function properly are not useable. All apps that do not require activation records are completely useable, including Safari, Music, Camera, Photos, and much more. However, since the patched binary cannot be codesigned with an authentic Apple signature, this bypass is not persistent after a reboot.</li>
+              </ul>
+  </ul>
+  
+  <ul class="methods" id="myMethods">
+        <li>iOS 12 / iOS 13 Setup.app Removal</li>
+              <ul class="methods" id="myMethods">
+                      <li>Type: Direct Setup.app deletion</li>
+                      <li>Tools: iCloudBypassCA</li>
+                      <li>Target Devices: iPhone 5s - iPhone X, pre-A11 iPads, iPod Touch 6, 7.</li>
+                      <li>Target Versions: iOS 12.0 - 12.4.4, iOS 13.0 - 13.2.3</li>
+                      <li style = "font-family: Calibri; padding-top: 10px; line-height: 30px;">How it Works: Setup.app is renamed to Setup.app.bak to remove the presence of the Setup Assistant. Additional steps are taken to ensure that Setup.app is completely unrecognizable, including uicache and restarting the backboardd process. Because the device has no idea that Setup.app exists, this modification is persistent even after a reboot. All apps that do not require activation records are useable, including Safari, Music, Camera, Photos, and much more. Apple identified and patched this method with the release of iOS 13.3, which introduced a new systemwide detection of Setup.app that sends iOS devices into a panicked, frozen state when Setup.app is unrecognizable. As a result, the mobileactivationd bypass was discovered and introduced.</li>
+              </ul>
+  </ul>
+  
+  <ul class="methods" id="myMethods">
+        <li>iOS 12 / 13 / 14 Passcode Bypass</li>
+              <ul class="methods" id="myMethods">
+                      <li>Type: Backup & Restore Data</li>
+                      <li>Tools: Sliver Mac, Sliver Windows, F3arra1n</li>
+                      <li>Target Devices: iPhone 5s - iPhone X, pre-A11 iPads, iPod Touch 6, 7.</li>
+                      <li>Target Versions: iOS 12.0 - 12.5.1, iOS 13.x.x, iOS 14.0 - 14.2</li>
+                      <li style = "font-family: Calibri; padding-top: 10px; line-height: 30px;">How it Works: Passcode locked or disabled devices almost always have a valid set of factory activation records (unless they were bypassed previously). When a passcode bypass is performed, those records are extracted and saved to a folder on the Desktop (specifically activation_record.plist, data_ark.plist, commcenter.plist, and IC-Info.sisv within the FairPlay folder). A system binary is then inserted into the /bin directory in the root filesystem and given an argument that instructs the device to force erase itself regardless of whether FMI (Find My iPhone) is turned on or turned off.<br><br>After the erase has completed, all user data including the passcode is gone, but the device needs a valid set of activation records to pass the setup assistant (Setup.app) and activate Phone, Messages, FaceTime, iCloud, etc. Normally Albert (Apples activation server) would provide these records, but because Find My iPhone is turned on, Albert refuses to generate a new activation_record.plist and instead shows the Activation Lock page. However, this is not a problem, because all of the activation records that we saved to the Desktop can be re-applied into the filesystem. Before the activation records are installed, they are uploaded to the user Media (Downloads) folder and permissions/flags are changed so that the device will be able to read and accept them when they are moved to their correct locations. A good passcode bypass will set permissions/flags such that all activation records are signed and persistent after a reboot, and unchanged by setting a passcode. Both Sliver 6.2 and Sliver5Windows perform this exact process.</li>
+              </ul>
+  </ul>
+  
+  <ul class="methods" id="myMethods">
+      <li>iOS 12 / 13 / 14 Signal Bypass</li>
+              <ul class="methods" id="myMethods">
+                      <li>Type: Indirect Setup mitigation</li>
+                      <li>Tools: Checkm8.info, iRemoval Pro</li>
+                      <li>Target Devices: iPhone 5s - iPhone X, pre-A11 cellular iPads</li>
+                      <li>Target Versions: iOS 12.0 - 14.8.1</li>
+                      <li style = "font-family: Calibri; padding-top: 10px; line-height: 30px;">How it Works: By now you probably understand that Albert will refuse to generate activation records for devices that have Find My iPhone turned on. That part is pretty straightforward. But consider this- activation records are also specific to the unique identifiers of every iOS device (such as Serial Number, IMEI, UDID, ECID, etc). In other words, if activation records are created for the specific unique identifiers of a device, that device will accept them and become fully functional. This is the general idea that hackers used to come up with an extremely clever method to fetch activation records directly from Albert for any target iOS device. While in reality Signal Bypass is a very sophisticated and complicated method, the overall concept is fairly simple and understandable.<br><br>It all starts with another iOS device. To start, another iPhone that has Find My iPhone turned OFF is jailbroken so that its root filesystem can be modified. Next, the unique identifiers of the Activation Locked device that has Find My iPhone turned ON (Serial Number, IMEI, UDID, etc) are fetched and assigned to the second iOS device that has Find My iPhone turned OFF. In other words, the unique identifiers of the device with Find My iPhone OFF were temporarily covered up replaced with the unique identifiers of the device with Find My iPhone ON. Now, here is the best part. Albert (albert.apple.com, Apples activation server) does not notice or care that the second device with Find My iPhone OFF has a changed set of unique identifiers. Under normal circumstances Albert might notice, but an SSL process that occurs during activation is modified (people also call this hooking or pinning) to ensure that Albert is completely oblivious to the fact that the IMEI,  Serial Number, UDID, etc came from an Activation Locked device that has Find My iPhone turned ON.<br><br>Right, now we are in an absolutely perfect situation. What happens next is an activation request (AKA the process that happens when it says <i>It may take a few minutes to activate your iPhone</i>) is started from the device with Find My iPhone OFF. Since Albert has no clue whatsoever that the unique identifiers are different, it generates a perfectly valid set of activation records based on the unique identifiers it sees, which are of course the unique identifiers of the Activation Locked device with Find My iPhone ON. At this point, the freshly generated activation records are taken from the device with Find My iPhone OFF and the most important piece (the WildCard ticket) is applied to the filesystem of the Activation Locked Device with Find My iPhone ON in the form of activation_record.plist (just like the Passcode Bypass). Because the activation_record.plist was created for the unique identifiers of the Activation Locked device by Albert (the only process that is capable of creating activation records), everything is perfect, and the device is able to accept the activation records (also known as a baseband ticket) in the same way it would have accepted them if normal activation had occurred (which basically did).<br><br>The reason Apple has not patched this method is because to implement a process in Albert that checks the authenticity of the unique identifiers of every device that gets activated would require a complete server rework and cost an extreme amount of money. Apple has chosen not to dedicate their resources to performing such a task. Unless they change their mind, the GSM Signal Bypass will likely exist forever for checkra1n-compatible iOS devices. However, the majority of iOS devices nowadays have an MEID, which is like an extra layer of security that prevents the device from being able to accept non-authentically generated activation records. This just adds an extra step though, and hackers have already found a way to hash/sign the records to bypass it. Good news: the method was discovered, and signal bypass for both MEID and GSM devices (iPhone 5s to iPhone X) is now possible with Checkm8.Info and iRemoval Pro.</li>
+              </ul>
+  </ul>
+  
+  <ul class="methods" id="myMethods">
+       <li>A4, A5, A6, A7 Setup.app Removal via SSH Ramdisk</li>
+              <ul class="methods" id="myMethods">
+                      <li>Type: Direct Setup.app deletion</li>
+                      <li>Tools: Sliver Mac</li>
+                      <li>Target Devices: iPhone 4, 4s, 5, 5c, 5s, iPod Touch 5, iPad Air 1, iPad Mini 1, 2, iPad 2, 3, 4.</li>
+                      <li>Target Versions: iOS 10.3.3 (A7), iOS 10.3.3/10.3.4 (A6), iOS 9.3.5/9.3.6 (A5), iOS 7.1.2 (A4).</li>
+                      <li style = "font-family: Calibri; padding-top: 10px; padding-bottom: 50px; line-height: 30px;">How it Works: When you restore an iOS device to the latest version of iOS normally (with iTunes or 3uTools), a series of small image files are uploaded and executed before the restore actually begins. The purpose of this process is to prepare the device for a full filesystem rewrite. These files include iBSS, iBEC, DeviceTree, Ramdisk, and Kernelcache. For a normal restore, the device would actually receive a newly-written filesystem after all these files are uploaded, which is important to understand, because all ramdisk iCloud Bypass methods work by starting a restore but not actually restoring the device or writing any contents.<br><br>The first and most important step in any ramdisk iCloud Bypass method is PWNED DFU MODE with the checkm8 exploit. What PWNED DFU allows us to do upload whatever image files we want. The regular image files for the latest version of iOS might upload properly without PWNED DFU, but that wont help us at all. We need to upload special patched versions of everything: patched iBSS to allow patched iBEC to load, patched iBEC to give the device custom boot arguments (including -v for verbose boot), and most importantly, a patched ramdisk that instructs the device to open up an SSH connection when all the pre-restore steps are complete. An exploit like checkm8 is required to upload and excecute patched and unsigned images.<br><br>Sliver has all of the necessary patched files for every device pre-bundled and loads them automatically when you click Load Ramdisk. After the last file (Kernelcache) is uploaded, the bootx command is executed, which starts the SSH connection and allows any client to SSH into the device (popular ones are TCPRelay, iproxy, Cyberduck) and view the root filesystem. Sliver uses TCPRelay when you click Relay Device Info. For A7 devices, a custom payload is then executed that instructs the device to delete Setup.app and reboot itself, so no ramdisk image is necessary, but for all A6 and A5 devices, the SSH connection is opened first through the ramdisk and then a script is executed that automatically logs into root@localhost and runs the ssh commands to mount the filesystem, delete Setup.app, and reboot. For A5 devices, when Setup.app is missing the device will simply boot straight to the home screen. For A6 and A7 devices however, the device must have been restored and put into DFU mode immediately prior to the bypass or else the black screen issue will occur.<br><br>The reason for the black screen issue is when the device has not completed the post-restore progress bar, which essentially resets the filesystem. When Setup.app is deleted and the post-restore progress bar occurs afterwards, the device understands that Setup.app never is and never was a part of the filesystem, so it can ignore it. But if the post-restore progress bar has already completed with Setup.app and then Setup.app is deleted afterwards, the filesystem will think it is missing something and refuse to boot to the home screen. This is why I always tell people to restore and enter DFU before the on-device progress bar when attempting any ramdisk method, just to be safe.</li>
+              </ul>
+  </ul>
+  
+  <p style = "padding-left: 140px; padding-right: 50px;">That's all! Hope you enjoyed the blog. If you have any comments or questions, please make a post on <a href="https://www.reddit.com/r/setupapp/">Reddit</a> 
+  </p>
+  <br>
+  <br>
+
+<div id = "footer">
+<p>Copyright Apple Tech 752</p>
+</div>
+
+</body>
+</html>
