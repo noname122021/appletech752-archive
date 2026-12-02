@@ -12,7 +12,7 @@
 # Supports MacOS Mojave-Monterey
  
 
-# [Download Now](https://github.com/noname122021/appletech752-archive/releases/download/v1.0.0/SliverV6.2.dmg)
+# [Download Now](https://github.com/noname122021/appletech752-archive/releases/download/v1.0.0/SliverV6.2.dmg) ([Wayback Machine](https://web.archive.org/web/20220410125639id_/https://www.appletech752.com/Downloads/SliverV6.2.dmg))
    
  [![Latest Sliver](assets/sliver62.png)](https://github.com/noname122021/appletech752-archive/releases/download/v1.0.0/SliverV6.2.dmg)
 
