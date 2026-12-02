@@ -2,7 +2,7 @@
 
 ![Apple Tech 752](assets/channelArt.png)
 
-[Home](README.md) | [Downloads](docs/downloads.md) | [Old Versions](docs/oldversions.md) | [iCloud Bypass](docs/icloudbypass.md) | [Terminal](docs/terminal.md) | [FAQ](docs/troubleshooting.md) | [Blog](docs/blog.md) | [About](docs/about.md)
+[Home](README.md) | [Downloads](docs/downloads.md) | [All Files & MD5](docs/files.md) | [Old Versions](docs/oldversions.md) | [iCloud Bypass](docs/icloudbypass.md) | [Terminal](docs/terminal.md) | [FAQ](docs/troubleshooting.md) | [Blog](docs/blog.md) | [About](docs/about.md)
 
 ---
 

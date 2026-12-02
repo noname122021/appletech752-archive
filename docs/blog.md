@@ -1,6 +1,6 @@
 > **Archived Mirror (Nov 28, 2026):** Preserved snapshot of [appletech752.com](https://appletech752.com) ([Wayback Machine](https://web.archive.org/web/*/appletech752.com)). All downloads are hosted in [Releases](https://github.com/noname122021/appletech752-archive/releases/tag/v1.0.0). All rights and credit belong to the original creators.
 
-[Home](../README.md) | [Downloads](downloads.md) | [Old Versions](oldversions.md) | [iCloud Bypass](icloudbypass.md) | [Terminal](terminal.md) | [FAQ](troubleshooting.md) | [Blog](blog.md) | [About](about.md)
+[Home](../README.md) | [Downloads](downloads.md) | [All Files & MD5](files.md) | [Old Versions](oldversions.md) | [iCloud Bypass](icloudbypass.md) | [Terminal](terminal.md) | [FAQ](troubleshooting.md) | [Blog](blog.md) | [About](about.md)
 
 ---
 
