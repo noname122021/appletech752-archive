@@ -1,8 +1,21 @@
-# appletech752-archive
+> **Archived Mirror (Nov 28, 2026):** Preserved snapshot of [appletech752.com](https://appletech752.com) ([Wayback Machine](https://web.archive.org/web/*/appletech752.com)). All downloads are hosted in [Releases](https://github.com/noname122021/appletech752-archive/releases/tag/v1.0.0). All rights and credit belong to the original creators.
 
-Preserved mirror of appletech752.com since the original site is no longer online.
+![Apple Tech 752](assets/channelArt.png)
 
-- **Downloads:** hosted in [Releases](https://github.com/noname122021/appletech752-archive/releases/tag/v1.0.0)
-- **Original site:** https://appletech752.com ([Wayback Machine](https://web.archive.org/web/*/appletech752.com))
+[Home](README.md) | [Downloads](docs/downloads.md) | [Old Versions](docs/oldversions.md) | [iCloud Bypass](docs/icloudbypass.md) | [Terminal](docs/terminal.md) | [FAQ](docs/troubleshooting.md) | [Blog](docs/blog.md) | [About](docs/about.md)
 
-All rights and credit belong to the original creators.
+---
+
+# Sliver 6.2
+ 
+
+# Supports MacOS Mojave-Monterey
+ 
+
+# [Download Now](https://github.com/noname122021/appletech752-archive/releases/download/v1.0.0/SliverV6.2.dmg)
+   
+ [![Latest Sliver](assets/sliver62.png)](https://github.com/noname122021/appletech752-archive/releases/download/v1.0.0/SliverV6.2.dmg)
+
+---
+
+Original raw HTML files from the snapshot are preserved in [`archive-html/`](archive-html/).
